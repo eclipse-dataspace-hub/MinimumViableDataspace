@@ -323,7 +323,7 @@ spec:
               post "${REG_URL}" "PUT" '{
                 "dataplaneId": "anonymous",
                 "endpoint": "http://dataplane.provider.svc.cluster.local:8182/api/signaling/v1/dataflows",
-                "transferTypes": [ "HttpData-PULL" ],
+                "profiles": [ "HttpData-PULL" ],
                 "labels": [],
                 "authorization": {
                   "type": "none"
