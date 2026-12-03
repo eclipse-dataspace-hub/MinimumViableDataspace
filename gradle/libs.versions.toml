@@ -4,7 +4,7 @@ format.version = "1.1"
 [versions]
 awaitility = "4.3.0"
 dataplane-sdk = "1.0.0"
-edc = "0.19.0-SNAPSHOT"
+edc = "1.0.0-SNAPSHOT"
 edc-build = "1.5.2"
 jackson = "2.22.1"
 jakarta-json = "2.1.3"
@@ -63,7 +63,6 @@ nimbus-jwt = { module = "com.nimbusds:nimbus-jose-jwt", version.ref = "nimbus" }
 # BOM modules
 edc-bom-controlplane = { module = "org.eclipse.edc:controlplane-dcp-bom", version.ref = "edc" }
 edc-bom-controlplane-sql = { module = "org.eclipse.edc:controlplane-feature-sql-bom", version.ref = "edc" }
-edc-bom-dataplane-sql = { module = "org.eclipse.edc:dataplane-feature-sql-bom", version.ref = "edc" }
 edc-bom-identityhub = { module = "org.eclipse.edc:identityhub-oauth2-bom", version.ref = "edc" }
 edc-bom-identityhub-sql = { module = "org.eclipse.edc:identityhub-feature-sql-bom", version.ref = "edc" }
 edc-bom-issuerservice = { module = "org.eclipse.edc:issuerservice-oauth2-bom", version.ref = "edc" }

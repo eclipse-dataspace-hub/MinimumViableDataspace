@@ -14,7 +14,6 @@
 
 package org.eclipse.edc.mvd.dataplane;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.eclipse.dataplane.Dataplane;
 import org.eclipse.dataplane.domain.DataAddress;
 import org.eclipse.dataplane.domain.Result;
@@ -50,6 +49,7 @@ import org.eclipse.edc.web.spi.configuration.ApiContext;
 import org.eclipse.edc.web.spi.configuration.PortMapping;
 import org.eclipse.edc.web.spi.configuration.PortMappingRegistry;
 import org.jetbrains.annotations.NotNull;
+import tools.jackson.databind.ObjectMapper;
 
 import java.net.URI;
 import java.util.List;
@@ -167,7 +167,8 @@ public class SignalingDataPlaneRuntimeExtension implements ServiceExtension {
         switch (dataFlow.getProfile()) {
             case "NonFinite-PULL", "Finite-PULL", "HttpData-PULL" -> {
 
-                var token = tokenGenerationService.generate(privateKeyId,
+                // the keys of the data plane are not stored in the vault partition of a participant
+                var token = tokenGenerationService.generate(null, privateKeyId,
                         tokenParameters -> tokenParameters.header("kid", publicKeyId),
                         tokenParameters -> tokenParameters.claims("sub", dataFlow.getId()),
                         tokenParameters -> tokenParameters.claims("scope", "dataflow"),

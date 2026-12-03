@@ -23,6 +23,7 @@ import org.eclipse.edc.jsonld.spi.JsonLd;
 import org.eclipse.edc.junit.annotations.EndToEndTest;
 import org.eclipse.edc.junit.testfixtures.TestUtils;
 import org.eclipse.edc.spi.monitor.ConsoleMonitor;
+import org.eclipse.edc.spi.monitor.Monitor;
 import org.eclipse.edc.transform.TypeTransformerRegistryImpl;
 import org.eclipse.edc.transform.spi.TypeTransformerRegistry;
 import org.junit.jupiter.api.DisplayName;
@@ -52,8 +53,9 @@ public class TransferEndToEndTest {
     private static final String CONSUMER_PROXY_URL = "http://dp.consumer.localhost/api/proxy";
     private static final String PROVIDER_MANAGEMENT_URL = "http://cp.provider.localhost";
 
-    private final TypeTransformerRegistry transformerRegistry = new TypeTransformerRegistryImpl();
-    private final JsonLd jsonLd = new TitaniumJsonLd(new ConsoleMonitor());
+    private final Monitor monitor = new ConsoleMonitor();
+    private final TypeTransformerRegistry transformerRegistry = new TypeTransformerRegistryImpl(monitor);
+    private final JsonLd jsonLd = new TitaniumJsonLd(monitor);
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     private static RequestSpecification baseRequest() {

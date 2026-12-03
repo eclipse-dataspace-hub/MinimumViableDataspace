@@ -37,7 +37,6 @@ dependencies {
 
     runtimeOnly(libs.edc.core.participantcontext.config)
     runtimeOnly(libs.edc.vault.hashicorp)
-    runtimeOnly(libs.edc.bom.dataplane.sql)
 }
 
 tasks.shadowJar {
