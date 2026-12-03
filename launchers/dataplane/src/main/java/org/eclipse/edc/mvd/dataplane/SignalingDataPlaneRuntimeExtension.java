@@ -18,7 +18,6 @@ import org.eclipse.dataplane.Dataplane;
 import org.eclipse.dataplane.domain.DataAddress;
 import org.eclipse.dataplane.domain.Result;
 import org.eclipse.dataplane.domain.dataflow.DataFlow;
-import org.eclipse.dataplane.domain.registration.Oauth2ClientCredentialsAuthorization;
 import org.eclipse.dataplane.port.DataPlaneRegistrationApiController;
 import org.eclipse.dataplane.port.DataPlaneSignalingApiController;
 import org.eclipse.edc.http.spi.EdcHttpClient;
@@ -108,7 +107,6 @@ public class SignalingDataPlaneRuntimeExtension implements ServiceExtension {
 
         var builder = Dataplane.newInstance()
                 .id(dataplaneId)
-                .registerAuthorization(new Oauth2ClientCredentialsAuthorization())
                 .registerAuthorization(new NoneAuthorization())
                 .endpoint(signalingApiConfig.dataFlowEndpoint(hostname.get()))
                 .profile("HttpData-PULL")

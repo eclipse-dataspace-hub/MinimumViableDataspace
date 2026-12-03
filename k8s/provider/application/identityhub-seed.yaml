@@ -79,7 +79,7 @@ spec:
               - name: ADMIN_CLIENT_SECRET
                 value: "edc-v-admin-secret"
               - name: IH_URL
-                value: "http://identityhub.provider.svc.cluster.local:7081/api/identity/v1beta/participants/"
+                value: "http://identityhub.provider.svc.cluster.local:7081/api/identity/v1/participants/"
               - name: PARTICIPANT_DID
                 value: "did:web:identityhub.provider.svc.cluster.local%3A7083:provider"
               - name: PARTICIPANT_ID
@@ -89,7 +89,7 @@ spec:
               - name: ISSUER_CLIENT_SECRET
                 value: "issuer-secret"
               - name: ISSUER_ADMIN_URL
-                value: "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1beta"
+                value: "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1"
           command:
             - sh
             - -c
@@ -158,12 +158,12 @@ spec:
                     {
                       \"type\": \"CredentialService\",
                       \"serviceEndpoint\": \"http://identityhub.provider.svc.cluster.local:7082/api/credentials/v1/participants/${PARTICIPANT_ID}\",
-                      \"id\": \"provider-credentialservice-1\"
+                      \"id\": \"${PARTICIPANT_DID}#credentialservice-1\"
                     },
                     {
                       \"type\": \"ProtocolEndpoint\",
                       \"serviceEndpoint\": \"http://controlplane.provider.svc.cluster.local:8082/api/dsp/2025-1\",
-                      \"id\": \"provider-dsp\"
+                      \"id\": \"${PARTICIPANT_DID}#dsp\"
                     }
                   ],
                   \"active\": true,
@@ -206,13 +206,11 @@ spec:
                   exit 1
                 fi
               
-              HOLDER_PID="provider-credential-request-1"
-              RESPONSE=$(curl -sS -w "\n%{http_code}" -X POST "${IH_URL}${PARTICIPANT_ID}/credentials/request" \
+              RESPONSE=$(curl -sS -w "\n%header{location}\n%{http_code}" -X POST "${IH_URL}${PARTICIPANT_ID}/credentials/request" \
                 -H "Authorization: Bearer ${ADMIN_TOKEN}" \
                 -H "Content-Type: application/json" \
                 -d "{
                       \"issuerDid\": \"did:web:issuerservice.issuer.svc.cluster.local%3A10016:issuer\",
-                      \"holderPid\": \"${HOLDER_PID}\",
                       \"credentials\": [{
                         \"format\": \"vc20-bssl/jwt\",
                         \"type\": \"MembershipCredential\",
@@ -226,6 +224,8 @@ spec:
                   }")
               
               HTTP_STATUS=$(echo "${RESPONSE}" | tail -n1)
+              # IdentityHub assigns the holderPid, it is the last segment of the Location header
+              HOLDER_PID=$(echo "${RESPONSE}" | tail -n2 | head -n1 | tr -d '\r' | sed 's|.*/||')
               if [ "${HTTP_STATUS}" -eq 201 ]; then
                 echo "✓ provider participant context created"
               else
