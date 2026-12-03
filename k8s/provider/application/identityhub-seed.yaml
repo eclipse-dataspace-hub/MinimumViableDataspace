@@ -158,12 +158,12 @@ spec:
                     {
                       \"type\": \"CredentialService\",
                       \"serviceEndpoint\": \"http://identityhub.provider.svc.cluster.local:7082/api/credentials/v1/participants/${PARTICIPANT_ID}\",
-                      \"id\": \"provider-credentialservice-1\"
+                      \"id\": \"${PARTICIPANT_DID}#credentialservice-1\"
                     },
                     {
                       \"type\": \"ProtocolEndpoint\",
                       \"serviceEndpoint\": \"http://controlplane.provider.svc.cluster.local:8082/api/dsp/2025-1\",
-                      \"id\": \"provider-dsp\"
+                      \"id\": \"${PARTICIPANT_DID}#dsp\"
                     }
                   ],
                   \"active\": true,

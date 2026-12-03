@@ -186,7 +186,7 @@ spec:
                     {
                       "type": "IssuerService",
                       "serviceEndpoint": "http://issuerservice.issuer.svc.cluster.local:10012/api/issuance/v1beta/participants/issuer",
-                      "id": "issuer-service-1"
+                      "id": "did:web:issuerservice.issuer.svc.cluster.local%3A10016:issuer#issuer-service-1"
                     }
                   ],
                   "active": true,
