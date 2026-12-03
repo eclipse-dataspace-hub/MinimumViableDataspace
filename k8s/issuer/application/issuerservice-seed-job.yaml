@@ -177,7 +177,7 @@ spec:
               fi
 
               # Create issuer tenant
-              http "Issuer tenant" POST "http://issuerservice.issuer.svc.cluster.local:10015/api/identity/v1beta/participants" \
+              http "Issuer tenant" POST "http://issuerservice.issuer.svc.cluster.local:10015/api/identity/v1/participants" \
                 -H "Authorization: Bearer ${PROVISIONER_TOKEN}" \
                 -H "Content-Type: application/json" \
                 -d '{
@@ -185,8 +185,8 @@ spec:
                   "serviceEndpoints": [
                     {
                       "type": "IssuerService",
-                      "serviceEndpoint": "http://issuerservice.issuer.svc.cluster.local:10012/api/issuance/v1beta/participants/issuer",
-                      "id": "issuer-service-1"
+                      "serviceEndpoint": "http://issuerservice.issuer.svc.cluster.local:10012/api/issuance/v1/participants/issuer",
+                      "id": "did:web:issuerservice.issuer.svc.cluster.local%3A10016:issuer#issuer-service-1"
                     }
                   ],
                   "active": true,
@@ -234,7 +234,7 @@ spec:
               fi
 
               # Create attestation definitions
-              http "Membership attestation definition" POST "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1beta/participants/issuer/attestations" \
+              http "Membership attestation definition" POST "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1/participants/issuer/attestations" \
                 -H "Authorization: Bearer ${ISSUER_TOKEN}" \
                 -H "Content-Type: application/json" \
                 -d '{
@@ -243,7 +243,7 @@ spec:
                   "id": "membership-attestation-def-1"
                 }'
               
-              http "Manufacturer attestation definition" POST "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1beta/participants/issuer/attestations" \
+              http "Manufacturer attestation definition" POST "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1/participants/issuer/attestations" \
                 -H "Authorization: Bearer ${ISSUER_TOKEN}" \
                 -H "Content-Type: application/json" \
                 -d '{
@@ -260,7 +260,7 @@ spec:
               echo "================================================"
 
               # Create credential definitions
-              http "Membership credential definition" POST "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1beta/participants/issuer/credentialdefinitions" \
+              http "Membership credential definition" POST "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1/participants/issuer/credentialdefinitions" \
                 -H "Authorization: Bearer ${ISSUER_TOKEN}" \
                 -H "Content-Type: application/json" \
                 -d '{
@@ -296,7 +296,7 @@ spec:
                   "validity": "604800"
                 }'
               
-              http "Manufacturer credential definition" POST "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1beta/participants/issuer/credentialdefinitions" \
+              http "Manufacturer credential definition" POST "http://issuerservice.issuer.svc.cluster.local:10013/api/admin/v1/participants/issuer/credentialdefinitions" \
                 -H "Authorization: Bearer ${ISSUER_TOKEN}" \
                 -H "Content-Type: application/json" \
                 -d '{

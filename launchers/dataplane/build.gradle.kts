@@ -35,9 +35,9 @@ dependencies {
     // for kubernetes probes
     runtimeOnly(libs.edc.api.observability)
 
+    runtimeOnly(libs.edc.core.participantcontext)
     runtimeOnly(libs.edc.core.participantcontext.config)
     runtimeOnly(libs.edc.vault.hashicorp)
-    runtimeOnly(libs.edc.bom.dataplane.sql)
 }
 
 tasks.shadowJar {

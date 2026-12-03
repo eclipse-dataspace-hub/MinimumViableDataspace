@@ -34,9 +34,11 @@ data:
   web.http.sts.path: "/api/sts"
   JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=1044"
 
+  edc.feature.vault: "hashicorp"
   edc.vault.hashicorp.url: "http://vault.consumer.svc.cluster.local:8200"
   edc.vault.hashicorp.token: "root"
 
+  edc.feature.persistence: "postgres"
   edc.datasource.default.url: "jdbc:postgresql://postgres.consumer.svc.cluster.local:5432/identityhub"
   edc.datasource.default.user: "ih"
   edc.datasource.default.password: "ih"

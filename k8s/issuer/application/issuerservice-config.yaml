@@ -40,9 +40,11 @@ data:
   web.http.statuslist.path: "/statuslist"
 
   # persistence and vault
+  edc.feature.vault: "hashicorp"
   edc.vault.hashicorp.url: "http://vault.issuer.svc.cluster.local:8200"
   edc.vault.hashicorp.token: "root"
 
+  edc.feature.persistence: "postgres"
   edc.datasource.default.url: "jdbc:postgresql://postgres.issuer.svc.cluster.local:5432/issuerservice"
   edc.datasource.default.user: "issuer"
   edc.datasource.default.password: "issuer"

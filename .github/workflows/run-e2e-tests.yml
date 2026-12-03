@@ -86,7 +86,7 @@ jobs:
           kubectl rollout status deployment/traefik -n traefik --timeout=120s
 
           # install Gateway API CRDs
-          kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.1/standard-install.yaml
+          kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
 
           sleep 5 # to be safe
 

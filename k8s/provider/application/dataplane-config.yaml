@@ -37,6 +37,7 @@ data:
   web.http.signaling.port: "8182"
   web.http.signaling.path: "/api/signaling"
 
+  edc.feature.vault: "hashicorp"
   edc.vault.hashicorp.url: "http://vault.provider.svc.cluster.local:8200"
   edc.vault.hashicorp.token: "root"
 

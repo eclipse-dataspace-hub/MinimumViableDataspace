@@ -20,6 +20,7 @@ metadata:
 data:
   # base config
   edc.hostname: "controlplane.consumer.svc.cluster.local"
+  edc.feature.vault: "hashicorp"
   edc.vault.hashicorp.url: "http://vault.consumer.svc.cluster.local:8200"
   edc.vault.hashicorp.token: "root"
   edc.participant.id: "did:web:identityhub.consumer.svc.cluster.local%3A7083:consumer"
@@ -43,6 +44,7 @@ data:
   web.http.signaling.path: "/api/signaling"
 
   # dataplane config
+  edc.feature.persistence: "postgres"
   edc.datasource.default.url: "jdbc:postgresql://postgres.consumer.svc.cluster.local:5432/controlplane"
   edc.datasource.default.user: "cp"
   edc.datasource.default.password: "cp"
@@ -66,9 +68,9 @@ data:
   edc.iam.dcp.scopes.manufacturer.id: "manufacturer-scope"
   edc.iam.dcp.scopes.manufacturer.type: "POLICY"
   edc.iam.dcp.scopes.manufacturer.value: "org.eclipse.dspace.dcp.vc.type:ManufacturerCredential:read"
-  edc.iam.dcp.scopes.manufacturer.prefix-mapping: "ManufacturerCredential"
+  edc.iam.dcp.scopes.manufacturer.prefix.mapping: "ManufacturerCredential"
 
   # Trusted Issuers
-  edc.iam.trusted-issuer.issuer.id: "did:web:issuerservice.issuer.svc.cluster.local%3A10016:issuer"
+  edc.iam.trustedissuer.issuer.id: "did:web:issuerservice.issuer.svc.cluster.local%3A10016:issuer"
 
   JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=1044"

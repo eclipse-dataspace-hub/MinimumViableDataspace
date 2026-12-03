@@ -36,6 +36,7 @@ data:
   web.http.proxy.port: "11003"
   web.http.proxy.path: "/api/proxy"
 
+  edc.feature.vault: "hashicorp"
   edc.vault.hashicorp.url: "http://vault.consumer.svc.cluster.local:8200"
   edc.vault.hashicorp.token: "root"
 

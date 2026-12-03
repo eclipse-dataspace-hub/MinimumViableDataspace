@@ -285,7 +285,7 @@ helm upgrade --install --namespace traefik traefik traefik/traefik --create-name
 kubectl rollout status deployment/traefik -n traefik --timeout=120s
 
 # install Gateway API CRDs
-kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.1/experimental-install.yaml
+kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/experimental-install.yaml
 
 # install MVD using Kustomize
 kubectl apply -k k8s

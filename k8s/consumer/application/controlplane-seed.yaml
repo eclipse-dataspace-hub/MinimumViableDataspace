@@ -76,7 +76,7 @@ spec:
                 exit 1
               fi
 
-              MGMT_URL="http://controlplane.consumer.svc.cluster.local:8081/api/mgmt/v5beta/celexpressions"
+              MGMT_URL="http://controlplane.consumer.svc.cluster.local:8081/api/mgmt/v5/celexpressions"
               post() {
                 RESPONSE=$(curl -sS -w "\n%{http_code}" -X "$2" "$1" \
                   -H "Authorization: Bearer ${ADMIN_TOKEN}" \
@@ -147,7 +147,7 @@ spec:
               post "${REG_URL}" "PUT" '{
                 "dataplaneId": "anonymous",
                 "endpoint": "http://dataplane.consumer.svc.cluster.local:8182/api/signaling/v1/dataflows",
-                "transferTypes": [ "HttpData-PULL" ],
+                "profiles": [ "HttpData-PULL" ],
                 "labels": [],
                 "authorization": {
                   "type": "none"

@@ -82,7 +82,7 @@ spec:
               POLICIES_URL="http://controlplane.provider.svc.cluster.local:8081/api/mgmt/v4/policydefinitions"
               CONTRACTDEFS_URL="http://controlplane.provider.svc.cluster.local:8081/api/mgmt/v4/contractdefinitions"
               DATAPLANE_URL="http://controlplane.provider.svc.cluster.local:8081/api/mgmt/v4beta/dataplanes/ZGlkOndlYjppZGVudGl0eWh1Yi5wcm92aWRlci5zdmMuY2x1c3Rlci5sb2NhbCUzQTcwODM6cHJvdmlkZXI="
-              CEL_URL="http://controlplane.provider.svc.cluster.local:8081/api/mgmt/v5beta/celexpressions"
+              CEL_URL="http://controlplane.provider.svc.cluster.local:8081/api/mgmt/v5/celexpressions"
 
               # Posts to the management API, treating 409 (already exists) as success.
               post() {
@@ -323,7 +323,7 @@ spec:
               post "${REG_URL}" "PUT" '{
                 "dataplaneId": "anonymous",
                 "endpoint": "http://dataplane.provider.svc.cluster.local:8182/api/signaling/v1/dataflows",
-                "transferTypes": [ "HttpData-PULL" ],
+                "profiles": [ "HttpData-PULL" ],
                 "labels": [],
                 "authorization": {
                   "type": "none"
