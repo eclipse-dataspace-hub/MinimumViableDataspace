@@ -292,7 +292,7 @@ spec:
                     }
                   ],
                   "rules": [],
-                  "format": "vc20-bssl/jwt",
+                  "profile": "vc20-bssl/jwt",
                   "validity": "604800"
                 }'
               
@@ -328,7 +328,7 @@ spec:
                     }
                   ],
                   "rules": [],
-                  "format": "vc20-bssl/jwt",
+                  "profile": "vc20-bssl/jwt",
                   "validity": "604800"
                 }'
 
