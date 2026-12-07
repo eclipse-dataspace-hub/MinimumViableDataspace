@@ -48,7 +48,6 @@ data:
   edc.datasource.default.url: "jdbc:postgresql://postgres.issuer.svc.cluster.local:5432/issuerservice"
   edc.datasource.default.user: "issuer"
   edc.datasource.default.password: "issuer"
-  edc.sql.schema.autocreate: "true"
   edc.iam.accesstoken.jti.validation: "true"
 
   edc.encryption.aes.key.alias: "aes-key-alias"

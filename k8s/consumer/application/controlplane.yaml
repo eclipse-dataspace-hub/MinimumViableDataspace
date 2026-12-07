@@ -32,6 +32,27 @@ spec:
         platform: edcv
         type: edc-app
     spec:
+      initContainers:
+        # blocks until the controlplane-migrations job has migrated the database; it only checks, it changes nothing
+        - name: wait-for-migrations
+          image: ghcr.io/eclipse-cfm/platform-images/controlplane-migrations:latest
+          # not "Always": the end-to-end scripts rewrite that to "Never" for the images they load into KinD
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: FLYWAY_URL
+              value: "jdbc:postgresql://postgres.consumer.svc.cluster.local:5432/controlplane"
+            - name: FLYWAY_USER
+              value: "cp"
+            - name: FLYWAY_PASSWORD
+              value: "cp"
+          command: [ "sh", "-c" ]
+          args:
+            - |
+              until /flyway/migrate.sh validate; do
+                echo "Database 'controlplane' is not migrated yet, retrying in 2 seconds..."
+                sleep 2
+              done
+              echo "Database 'controlplane' is migrated"
       containers:
         - name: controlplane
           image: ghcr.io/eclipse-dataspace-hub/minimumviabledataspace/controlplane:latest

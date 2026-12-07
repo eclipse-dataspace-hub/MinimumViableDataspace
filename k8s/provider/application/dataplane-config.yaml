@@ -46,4 +46,3 @@ data:
   edc.datasource.default.url: "jdbc:postgresql://postgres.provider.svc.cluster.local:5432/dataplane"
   edc.datasource.default.user: "dp"
   edc.datasource.default.password: "dp"
-  edc.sql.schema.autocreate: "true"

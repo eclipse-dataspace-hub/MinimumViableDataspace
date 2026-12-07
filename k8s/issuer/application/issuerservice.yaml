@@ -31,6 +31,27 @@ spec:
         app: issuerservice
         type: edc-app
     spec:
+      initContainers:
+        # blocks until the issuerservice-migrations job has migrated the database; it only checks, it changes nothing
+        - name: wait-for-migrations
+          image: ghcr.io/eclipse-cfm/platform-images/issuerservice-migrations:latest
+          # not "Always": the end-to-end scripts rewrite that to "Never" for the images they load into KinD
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: FLYWAY_URL
+              value: "jdbc:postgresql://postgres.issuer.svc.cluster.local:5432/issuerservice"
+            - name: FLYWAY_USER
+              value: "issuer"
+            - name: FLYWAY_PASSWORD
+              value: "issuer"
+          command: [ "sh", "-c" ]
+          args:
+            - |
+              until /flyway/migrate.sh validate; do
+                echo "Database 'issuerservice' is not migrated yet, retrying in 2 seconds..."
+                sleep 2
+              done
+              echo "Database 'issuerservice' is migrated"
       containers:
         - name: issuerservice
           image: ghcr.io/eclipse-dataspace-hub/minimumviabledataspace/issuerservice:latest

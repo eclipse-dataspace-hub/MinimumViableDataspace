@@ -47,7 +47,6 @@ data:
   edc.datasource.default.url: "jdbc:postgresql://postgres.provider.svc.cluster.local:5432/controlplane"
   edc.datasource.default.user: "cp"
   edc.datasource.default.password: "cp"
-  edc.sql.schema.autocreate: "true"
 
   edc.encryption.aes.key.alias: "aes-key-alias"
 
