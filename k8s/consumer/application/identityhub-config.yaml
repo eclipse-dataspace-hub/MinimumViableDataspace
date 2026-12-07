@@ -42,7 +42,6 @@ data:
   edc.datasource.default.url: "jdbc:postgresql://postgres.consumer.svc.cluster.local:5432/identityhub"
   edc.datasource.default.user: "ih"
   edc.datasource.default.password: "ih"
-  edc.sql.schema.autocreate: "true"
   edc.iam.accesstoken.jti.validation: "true"
   # grace period for credential expiry, 3600*24 = 1 day
   edc.iam.credential.renewal.graceperiod: "86400"

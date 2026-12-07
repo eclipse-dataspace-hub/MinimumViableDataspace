@@ -31,6 +31,27 @@ spec:
         app: identityhub
         type: edc-app
     spec:
+      initContainers:
+        # blocks until the identityhub-migrations job has migrated the database; it only checks, it changes nothing
+        - name: wait-for-migrations
+          image: ghcr.io/eclipse-cfm/platform-images/identity-hub-migrations:latest
+          # not "Always": the end-to-end scripts rewrite that to "Never" for the images they load into KinD
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: FLYWAY_URL
+              value: "jdbc:postgresql://postgres.consumer.svc.cluster.local:5432/identityhub"
+            - name: FLYWAY_USER
+              value: "ih"
+            - name: FLYWAY_PASSWORD
+              value: "ih"
+          command: [ "sh", "-c" ]
+          args:
+            - |
+              until /flyway/migrate.sh validate; do
+                echo "Database 'identityhub' is not migrated yet, retrying in 2 seconds..."
+                sleep 2
+              done
+              echo "Database 'identityhub' is migrated"
       containers:
         - name: identityhub
           image: ghcr.io/eclipse-dataspace-hub/minimumviabledataspace/identity-hub:latest
