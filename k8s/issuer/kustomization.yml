@@ -17,5 +17,6 @@ resources:
   - base/gateway.yaml
   - base/postgres.yaml
   - application/issuerservice-config.yaml
+  - application/issuerservice-migrations.yaml
   - application/issuerservice.yaml
   - application/issuerservice-seed-job.yaml

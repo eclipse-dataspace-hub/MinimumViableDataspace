@@ -1,0 +1,46 @@
+#
+# Copyright (c) 2026 Metaform Systems, Inc.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Contributors:
+#      Metaform Systems, Inc. - initial API and implementation
+#
+
+# Applies the SQL migrations of the control plane to its database (Flyway, image from eclipse-cfm/platform-images).
+# The runtime does not create its tables itself: it waits for this job in its "wait-for-migrations" init container.
+
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: controlplane-migrations
+  namespace: provider
+  labels:
+    app: controlplane-migrations
+    type: edc-job
+spec:
+  backoffLimit: 5
+  template:
+    metadata:
+      labels:
+        app: controlplane-migrations
+        type: edc-job
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrations
+          image: ghcr.io/eclipse-cfm/platform-images/controlplane-migrations:latest
+          # not "Always": the end-to-end scripts rewrite that to "Never" for the images they load into KinD
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: FLYWAY_URL
+              value: "jdbc:postgresql://postgres.provider.svc.cluster.local:5432/controlplane"
+            - name: FLYWAY_USER
+              value: "cp"
+            - name: FLYWAY_PASSWORD
+              value: "cp"

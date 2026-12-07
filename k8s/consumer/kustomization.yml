@@ -17,10 +17,12 @@ resources:
   - base/gateway.yaml
   - base/postgres.yaml
   - application/controlplane-config.yaml
+  - application/controlplane-migrations.yaml
   - application/controlplane.yaml
   - application/controlplane-seed.yaml
   - application/dataplane-config.yaml
   - application/dataplane.yaml
   - application/identityhub-config.yaml
+  - application/identityhub-migrations.yaml
   - application/identityhub.yaml
   - application/identityhub-seed.yaml
