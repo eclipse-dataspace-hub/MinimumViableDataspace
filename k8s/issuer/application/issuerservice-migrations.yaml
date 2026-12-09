@@ -11,7 +11,7 @@
 #      Metaform Systems, Inc. - initial API and implementation
 #
 
-# Applies the SQL migrations of the IssuerService to its database (Flyway, image from eclipse-cfm/platform-images).
+# Applies the SQL migrations of the IssuerService to its database (Flyway, image published by EDC).
 # The runtime does not create its tables itself: it waits for this job in its "wait-for-migrations" init container.
 
 ---
@@ -34,7 +34,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: migrations
-          image: ghcr.io/eclipse-cfm/platform-images/issuerservice-migrations:latest
+          image: ghcr.io/eclipse-edc/issuerservice-migrations:latest
           # not "Always": the end-to-end scripts rewrite that to "Never" for the images they load into KinD
           imagePullPolicy: IfNotPresent
           env:

@@ -44,7 +44,7 @@ public class SignalingAuthNoneExtension implements ServiceExtension {
         }
 
         @Override
-        public org.eclipse.edc.spi.result.Result<Header> evaluate(AuthorizationProfile authorizationProfile) {
+        public org.eclipse.edc.spi.result.Result<Header> evaluate(String participantContextId, AuthorizationProfile authorizationProfile) {
             return success(new Header("Authorization", "Bearer dummy-token"));
         }
     };

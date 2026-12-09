@@ -34,7 +34,7 @@ spec:
       initContainers:
         # blocks until the identityhub-migrations job has migrated the database; it only checks, it changes nothing
         - name: wait-for-migrations
-          image: ghcr.io/eclipse-cfm/platform-images/identity-hub-migrations:latest
+          image: ghcr.io/eclipse-edc/identityhub-migrations:latest
           # not "Always": the end-to-end scripts rewrite that to "Never" for the images they load into KinD
           imagePullPolicy: IfNotPresent
           env:
