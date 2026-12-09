@@ -35,7 +35,7 @@ spec:
       initContainers:
         # blocks until the controlplane-migrations job has migrated the database; it only checks, it changes nothing
         - name: wait-for-migrations
-          image: ghcr.io/eclipse-cfm/platform-images/controlplane-migrations:latest
+          image: ghcr.io/eclipse-edc/controlplane-migrations:latest
           # not "Always": the end-to-end scripts rewrite that to "Never" for the images they load into KinD
           imagePullPolicy: IfNotPresent
           env:
